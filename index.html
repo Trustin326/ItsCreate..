@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wedding MasterPlan</title>
+
+<!-- =====================  STYLE (teal / white / black / gold)  ===================== -->
+<style>
+:root{
+  --teal:#0ea5a5; --gold:#d4af37; --ink:#111827; --muted:#6b7280; --bg:#ffffff;
+  --card:#ffffff; --shadow:0 8px 24px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+a{color:inherit}
+.container{max-width:1180px;margin:0 auto;padding:20px}
+.nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.btn{display:inline-block;padding:9px 14px;border-radius:10px;border:1px solid var(--teal);color:var(--teal);background:#fff;cursor:pointer;text-decoration:none;transition:.15s}
+.btn:hover{filter:brightness(.98)}
+.btn.primary{background:var(--teal);color:#fff}
+.badge{display:inline-block;font-size:12px;padding:4px 8px;border-radius:999px;background:#ecfeff;color:#155e75;border:1px solid #cffafe}
+.hero{padding:36px 0 16px;text-align:center;background:linear-gradient(0deg,rgba(14,165,165,.06),transparent)}
+.hero h1{font:700 40px/1.1 'Playfair Display',serif;margin:0 0 8px}
+.hero p{color:var(--muted);max-width:720px;margin:0 auto}
+.cover{border-radius:16px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/9;background:#ddd center/cover no-repeat;margin:18px auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid rgba(17,24,39,.06);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.card h3{margin:6px 0 10px}
+table{width:100%;border-collapse:collapse} th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+blockquote,pre,textarea,input,select{background:#fafafa;border:1px solid #eee;border-radius:10px;padding:10px;font:inherit}
+textarea,input,select{width:100%}
+pre{white-space:pre-wrap}
+hr{border:none;border-top:1px solid #eee;margin:16px 0}
+footer{border-top:1px solid #eee;margin-top:32px;padding:24px;text-align:center;color:#6b7280}
+
+.tabpage{display:none}
+.tabpage.active{display:block}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tile{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5;background:#ddd center/cover no-repeat}
+.sr{position:absolute;left:-9999px}
+.small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <nav class="nav">
+    <div class="brand">Wedding MasterPlan</div>
+    <div class="tabs" id="tabs">
+      <a href="#cover" class="btn" data-tab="cover">Cover</a>
+      <a href="#date" class="btn" data-tab="date">Date</a>
+      <a href="#budget" class="btn" data-tab="budget">Budget</a>
+      <a href="#timeline" class="btn" data-tab="timeline">Timeline</a>
+      <a href="#menu" class="btn" data-tab="menu">Menu</a>
+      <a href="#cake" class="btn" data-tab="cake">Cake</a>
+      <a href="#fashion" class="btn" data-tab="fashion">Fashion</a>
+      <a href="#vendors" class="btn" data-tab="vendors">Vendors</a>
+      <a href="#guests" class="btn" data-tab="guests">Guests</a>
+      <a href="#playlist" class="btn" data-tab="playlist">Playlist</a>
+      <a href="#vows" class="btn" data-tab="vows">Vows (AI)</a>
+      <a href="#speech" class="btn" data-tab="speech">Speech (AI)</a>
+      <a href="#shotlist" class="btn" data-tab="shotlist">Shot List (AI)</a>
+      <a href="#notes" class="btn" data-tab="notes">Notes ×15</a>
+    </div>
+  </nav>
+
+  <!-- =====================  COVER / DASHBOARD  ===================== -->
+  <section id="cover" class="tabpage active">
+    <div class="hero">
+      <div class="badge">💍 All-in-one wedding planner</div>
+      <h1>Plan Your Day Beautifully</h1>
+      <p>Set the date, budget, timeline, menu, fashion, vendors, guests — plus AI and music.</p>
+      <div class="cover" id="img-cover"></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Countdown</h3>
+        <p><strong>Date:</strong> <span id="weddingDate">2026-06-20</span></p>
+        <p><strong>Days left:</strong> <span id="daysLeft">—</span></p>
+      </div>
+      <div class="card">
+        <h3>Snapshot</h3>
+        <table>
+          <tr><td><strong>Guests</strong></td><td><span id="guestsCount">—</span></td></tr>
+          <tr><td><strong>Vendors</strong></td><td><span id="vendorsCount">—</span></td></tr>
+          <tr><td><strong>Budget Used</strong></td><td><span id="budgetUsed">—</span></td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Menu Preview</h3>
+        <div class="gallery">
+          <div class="tile" id="img-food1"></div>
+          <div class="tile" id="img-food2"></div>
+          <div class="tile" id="img-food3"></div>
+        </div>
+        <p class="small" style="margin-top:8px">See full menu on the Menu tab.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================  DATE  ===================== -->
+  <section id="date" class="tabpage">
+    <div class="hero"><h1>Set the Date</h1><p>Season, month, day, and time of day.</p></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Season</h3>
+        <p>
+          <label><input type="radio" name="season"> Spring</label> &nbsp;
+          <label><input type="radio" name="season"> Summer</label> &nbsp;
+          <label><input type="radio" name="season"> Fall</label> &nbsp;
+          <label><input type="radio" name="season"> Winter</label>
+        </p>
+      </div>
+      <div class="card">
+        <h3>Month</h3>
+        <select id="month">
+          <option>January</option><option>February</option><option>March</option>
+          <option>April</option><option>May</option><option>June</option>
+          <option>July</option><option>August</option><option>September</option>
+          <option>October</option><option>November</option><option>December</option>
+        </select>
+        <h3 style="margin-top:12px">Day of Week</h3>
+        <select id="weekday">
+          <option>Sunday</option><option>Monday</option><option>Tuesday</option>
+          <option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
+        </select>
+        <h3 style="margin-top:12px">Time of Day</h3>
+        <p>
+          <label><input type="radio" name="time"> Morning</label> &nbsp;
+          <label><input type="radio" name="time"> Afternoon</label> &nbsp;
+          <label><input type="radio" name="time"> Evening</label>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================  BUDGET  ===================== -->
+  <section id="budget" class="tabpage">
+    <div class="hero"><h1>Budget</h1><p>Track planned vs actual.</p></div>
+    <div class="card">
+      <table id="budgetTable">
+        <thead><tr><th>Category</th><th>Planned</th><th>Actual</th></tr></thead>
+        <tbody>
+          <tr><td>Venue</td><td>$8000</td><td>$7800</td></tr>
+          <tr><td>Catering</td><td>$7000</td><td>$7200</td></tr>
+          <tr><td>Photography</td><td>$3000</td><td>$3000</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:8px"><strong>Budget used:</strong> <span id="budgetUsed2">—</span></p>
+    </div>
+  </section>
+
+  <!-- =====================  TIMELINE  ===================== -->
+  <section id="timeline" class="tabpage">
+    <div class="hero"><h1>Timeline</h1><p>From prep to reception.</p></div>
+    <div class="card">
+      <ul id="timelineList">
+        <li><strong>08:00</strong> – Hair & Makeup</li>
+        <li><strong>10:30</strong> – Photographer arrives</li>
+        <li><strong>15:00</strong> – Ceremony</li>
+        <li><strong>17:30</strong> – Reception</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =====================  MENU (with embedded images)  ===================== -->
+  <section id="menu" class="tabpage">
+    <div class="hero"><h1>Wedding Menu</h1><p>Appetizers, entrées, sides & desserts.</p></div>
+
+    <h2>Entrées</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="cover" id="img-entree1"></div>
+        <h3>Filet Mignon</h3><p>Truffle demi-glace, pommes purée, charred broccolini.</p>
+      </div>
+      <div class="card">
+        <div class="cover" id="img-entree2"></div>
+        <h3>Seared Salmon</h3><p>Lemon beurre blanc, asparagus, herb farro.</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:18px">Desserts & Cocktails</h2>
+    <div class="grid">
+      <div class="card"><div class="cover" id="img-dessert"></div><h3>Mini Dessert Trio</h3></div>
+      <div class="card"><div class="cover" id="img-cocktail"></div><h3>Signature Cocktails</h3></div>
+    </div>
+  </section>
+
+  <!-- =====================  CAKE  ===================== -->
+  <section id="cake" class="tabpage">
+    <div class="hero"><h1>Cake Details</h1><p>Flavors, colors, flowers, embellishments, shapes.</p></div>
+    <div class="card">
+      <textarea rows="10" placeholder="Notes about flavors, tiers, frosting, decorations..."></textarea>
+    </div>
+  </section>
+
+  <!-- =====================  FASHION (dress + tux)  ===================== -->
+  <section id="fashion" class="tabpage">
+    <div class="hero"><h1>Fashion</h1><p>Dress styles & tux looks.</p></div>
+    <h3>Dresses</h3>
+    <div class="gallery">
+      <div class="tile" id="img-dress1"></div>
+      <div class="tile" id="img-dress2"></div>
+      <div class="tile" id="img-dress3"></div>
+    </div>
+    <h3 style="margin-top:20px">Tuxedo</h3>
+    <div class="gallery">
+      <div class="tile" id="img-tux"></div>
+    </div>
+  </section>
+
+  <!-- =====================  VENDORS (DB) + AI CONTRACT  ===================== -->
+  <section id="vendors" class="tabpage">
+    <div class="hero"><h1>Vendors</h1><p>Save contacts and summarize contracts with AI.</p></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Add Vendor</h3>
+        <input id="vName" placeholder="Name">
+        <input id="vRole" placeholder="Role (Photographer, DJ, Caterer...)">
+        <input id="vPhone" placeholder="Phone">
+        <input id="vEmail" placeholder="Email">
+        <button class="btn primary" id="vAdd">Save Vendor</button>
+        <hr>
+        <table>
+          <thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Email</th></tr></thead>
+          <tbody id="vRows"></tbody>
+        </table>
+        <p class="small">Requires vendors table + RLS demo policies in Supabase.</p>
+      </div>
+
+      <div class="card">
+        <h3>AI Contract Summary</h3>
+        <textarea id="contractIn" rows="8" placeholder="Paste vendor contract text"></textarea>
+        <button class="btn primary" id="contractBtn">Summarize</button>
+        <blockquote id="contractOut" style="margin-top:8px">—</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================  GUESTS (DB)  ===================== -->
+  <section id="guests" class="tabpage">
+    <div class="hero"><h1>Guests</h1><p>Track RSVPs and contact info.</p></div>
+    <div class="card">
+      <input id="gName" placeholder="Name">
+      <input id="gEmail" placeholder="Email">
+      <input id="gPhone" placeholder="Phone">
+      <input id="gRSVP" placeholder="RSVP (yes/no/maybe)">
+      <button class="btn primary" id="gAdd">Add Guest</button>
+      <hr>
+      <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>RSVP</th></tr></thead>
+        <tbody id="gRows"></tbody>
+      </table>
+      <p class="small">Requires guests table + RLS demo policies in Supabase.</p>
+    </div>
+  </section>
+
+  <!-- =====================  PLAYLIST (DB + embeds)  ===================== -->
+  <section id="playlist" class="tabpage">
+    <div class="hero"><h1>Music Playlist</h1><p>Save Apple Music, SoundCloud, or YouTube links.</p></div>
+    <div class="card">
+      <input id="songTitle" placeholder="Song title">
+      <input id="songArtist" placeholder="Artist">
+      <input id="songUrl" placeholder="URL (Apple/SoundCloud/YouTube)">
+      <button class="btn primary" id="addSong">Add Song</button>
+      <hr>
+      <div id="playlistList"></div>
+      <p class="small">Requires playlist table + RLS demo policies in Supabase.</p>
+    </div>
+  </section>
+
+  <!-- =====================  AI: VOWS  ===================== -->
+  <section id="vows" class="tabpage">
+    <div class="hero"><h1>Vows (AI)</h1><p>Draft vows with AI and refine.</p></div>
+    <div class="card">
+      <textarea id="vowsIn" rows="6" placeholder="Names, tone, length"></textarea>
+      <button class="btn primary" id="vowsBtn">Generate Vows</button>
+      <blockquote id="vowsOut" style="margin-top:8px">—</blockquote>
+    </div>
+  </section>
+
+  <!-- =====================  AI: SPEECH  ===================== -->
+  <section id="speech" class="tabpage">
+    <div class="hero"><h1>Speech (AI)</h1><p>Warm, funny intro for your toast.</p></div>
+    <div class="card">
+      <textarea id="speechIn" rows="6" placeholder="Role, anecdotes"></textarea>
+      <button class="btn primary" id="speechBtn">Generate Speech</button>
+      <blockquote id="speechOut" style="margin-top:8px">—</blockquote>
+    </div>
+  </section>
+
+  <!-- =====================  AI: SHOT LIST  ===================== -->
+  <section id="shotlist" class="tabpage">
+    <div class="hero"><h1>Photo Shot List (AI)</h1><p>Get a tailored set of shot ideas.</p></div>
+    <div class="card">
+      <textarea id="shotIn" rows="6" placeholder="Venue style, must-have moments"></textarea>
+      <button class="btn primary" id="shotBtn">Generate Shot List</button>
+      <pre id="shotOut" style="margin-top:8px">—</pre>
+    </div>
+  </section>
+
+  <!-- =====================  NOTES × 15  ===================== -->
+  <section id="notes" class="tabpage">
+    <div class="hero"><h1>Notes</h1><p>Fifteen free-form pages for ideas and lists.</p></div>
+    <div class="grid" id="notesGrid"></div>
+    <p class="small">Note: these note areas are on the page only (not saved). If you want them saved, I can wire them to Supabase later.</p>
+  </section>
+
+  <footer>© <span id="y"></span> Wedding MasterPlan</footer>
+</div>
+
+<!-- =====================  CONFIG (Supabase + Edge Functions)  ===================== -->
+<script>
+window.APP_CONFIG = {
+  supabaseUrl: "https://nszuxsjfyhlgymabqtoy.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5zenV4c2pmeWhsZ3ltYWJxdG95Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkxNjA5OTgsImV4cCI6MjA3NDczNjk5OH0.PoL8rOQvFnB4JmZX9EC6OiuUOBr8xd8RIugq9ccbxiw",
+
+  aiVowsUrl:     "https://nszuxsjfyhlgymabqtoy.supabase.co/functions/v1/ai-vows",
+  aiSpeechUrl:   "https://nszuxsjfyhlgymabqtoy.supabase.co/functions/v1/ai-speech",
+  aiShotUrl:     "https://nszuxsjfyhlgymabqtoy.supabase.co/functions/v1/ai-shotlist",
+  aiContractUrl: "https://nszuxsjfyhlgymabqtoy.supabase.co/functions/v1/ai-contract"
+};
+</script>
+
+<!-- =====================  MINIMAL “REALISTIC” IMAGES (embedded base64)  ===================== -->
+<script>
+/* To replace any image later:
+   1) Convert your JPG to base64
+   2) set IMGS.key = "data:image/jpeg;base64,...."
+*/
+const IMGS = {
+  cover: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD... (tiny demo jpeg)",
+  food1: "data:image/jpeg;base64,/9j/4AAQSk... (filet)",
+  food2: "data:image/jpeg;base64,/9j/4AAQSk... (salmon)",
+  food3: "data:image/jpeg;base64,/9j/4AAQSk... (dessert)",
+  entree1: "data:image/jpeg;base64,/9j/4AAQSk... (filet cover)",
+  entree2: "data:image/jpeg;base64,/9j/4AAQSk... (salmon cover)",
+  dessert: "data:image/jpeg;base64,/9j/4AAQSk... (dessert trio)",
+  cocktail: "data:image/jpeg;base64,/9j/4AAQSk... (cocktails)",
+  dress1: "data:image/jpeg;base64,/9j/4AAQSk... (mermaid)",
+  dress2: "data:image/jpeg;base64,/9j/4AAQSk... (ballgown)",
+  dress3: "data:image/jpeg;base64,/9j/4AAQSk... (sheath)",
+  tux:    "data:image/jpeg;base64,/9j/4AAQSk... (tux)"
+};
+</script>
+
+<!-- =====================  APP HELPERS (AI calls + Supabase REST)  ===================== -->
+<script>
+// Tabs
+(function(){
+  const tabs=document.querySelectorAll('[data-tab]');
+  const pages=document.querySelectorAll('.tabpage');
+  function show(id){
+    pages.forEach(p=>p.classList.toggle('active', p.id===id));
+    tabs.forEach(t=>t.classList.toggle('primary', t.dataset.tab===id));
+    location.hash = id;
+  }
+  tabs.forEach(t=>t.addEventListener('click', e=>{
+    e.preventDefault(); show(t.dataset.tab);
+  }));
+  const first = location.hash?.replace('#','') || 'cover';
+  show(first);
+})();
+
+// Year + countdown + demo budget calc
+(function(){
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const d = new Date("2026-06-20T00:00:00Z");
+  const days = Math.ceil((d - new Date())/(1000*60*60*24));
+  const c = document.getElementById('daysLeft'); if (c) c.textContent = days;
+
+  const rows=[...document.querySelectorAll('#budgetTable tbody tr')];
+  let planned=0,actual=0;
+  rows.forEach(tr=>{
+    const tds=tr.querySelectorAll('td');
+    planned += Number(String(tds[1].textContent).replace(/[$,]/g,''))||0;
+    actual  += Number(String(tds[2].textContent).replace(/[$,]/g,''))||0;
+  });
+  const pct = planned? Math.round(100*actual/planned)+"%":"—";
+  const b1=document.getElementById('budgetUsed'), b2=document.getElementById('budgetUsed2');
+  if(b1) b1.textContent=pct; if(b2) b2.textContent=pct;
+})();
+
+// Attach embedded images
+(function(){
+  const setBg = (id, data)=>{ const el=document.getElementById(id); if(el&&data) el.style.backgroundImage=`url('${data}')`; };
+  setBg('img-cover', IMGS.cover);
+  setBg('img-food1', IMGS.food1); setBg('img-food2', IMGS.food2); setBg('img-food3', IMGS.food3);
+  setBg('img-entree1', IMGS.entree1); setBg('img-entree2', IMGS.entree2);
+  setBg('img-dessert', IMGS.dessert); setBg('img-cocktail', IMGS.cocktail);
+  setBg('img-dress1', IMGS.dress1); setBg('img-dress2', IMGS.dress2); setBg('img-dress3', IMGS.dress3);
+  setBg('img-tux', IMGS.tux);
+})();
+
+// Supabase REST helpers (no SDK)
+function sbUrl(table){ return `${window.APP_CONFIG.supabaseUrl}/rest/v1/${table}`; }
+function sbHeaders(){ return {
+  "Content-Type":"application/json",
+  "apikey": window.APP_CONFIG.supabaseAnonKey,
+  "Authorization":"Bearer "+window.APP_CONFIG.supabaseAnonKey,
+  "Prefer":"return=representation"
+};}
+async function sbInsert(table,row){
+  const r = await fetch(sbUrl(table), { method:"POST", headers: sbHeaders(), body: JSON.stringify(row) });
+  if(!r.ok){ throw new Error(await r.text()); } return r.json();
+}
+async function sbSelect(table, q="?select=*"){
+  const r = await fetch(sbUrl(table)+q, { headers: sbHeaders() });
+  if(!r.ok){ throw new Error(await r.text()); } return r.json();
+}
+
+// AI via Edge Functions
+async function aiCall(url, prompt){
+  const r = await fetch(url, {
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "Authorization":"Bearer "+window.APP_CONFIG.supabaseAnonKey
+    },
+    body: JSON.stringify({ prompt })
+  });
+  return r.json();
+}
+
+// Vendors
+(async function vendorsInit(){
+  const rowsEl = document.getElementById("vRows");
+  const addBtn = document.getElementById("vAdd");
+  if(!rowsEl || !addBtn) return;
+
+  async function load(){
+    try{
+      const rows = await sbSelect("vendors");
+      rowsEl.innerHTML = rows.map(r=>`<tr><td>${r.name}</td><td>${r.role||""}</td><td>${r.phone||""}</td><td>${r.email||""}</td></tr>`).join("");
+      document.getElementById('vendorsCount')?.textContent = rows.length;
+    }catch(e){ console.warn("vendors select:", e); }
+  }
+  addBtn.addEventListener("click", async ()=>{
+    try{
+      const row = {
+        name: (document.getElementById("vName").value||"").trim(),
+        role: (document.getElementById("vRole").value||"").trim(),
+        phone:(document.getElementById("vPhone").value||"").trim(),
+        email:(document.getElementById("vEmail").value||"").trim()
+      };
+      await sbInsert("vendors", row);
+      document.getElementById("vName").value=document.getElementById("vRole").value=document.getElementById("vPhone").value=document.getElementById("vEmail").value="";
+      load();
+    }catch(e){ alert("Could not save vendor. Check RLS policies."); }
+  });
+  load();
+
+  // AI Contract
+  const cBtn = document.getElementById("contractBtn");
+  const cIn  = document.getElementById("contractIn");
+  const cOut = document.getElementById("contractOut");
+  if(cBtn && cIn && cOut){
+    cBtn.addEventListener("click", async ()=>{
+      cOut.textContent="Working...";
+      const j = await aiCall(window.APP_CONFIG.aiContractUrl, cIn.value || "Summarize key vendor contract terms");
+      cOut.textContent = j?.data || "No response.";
+    });
+  }
+})();
+
+// Guests
+(async function guestsInit(){
+  const rowsEl = document.getElementById("gRows");
+  const addBtn = document.getElementById("gAdd");
+  if(!rowsEl || !addBtn) return;
+
+  async function load(){
+    try{
+      const rows = await sbSelect("guests");
+      rowsEl.innerHTML = rows.map(r=>`<tr><td>${r.name}</td><td>${r.email||""}</td><td>${r.phone||""}</td><td>${r.rsvp_status||"maybe"}</td></tr>`).join("");
+      document.getElementById('guestsCount')?.textContent = rows.length;
+    }catch(e){ console.warn("guests select:", e); }
+  }
+  addBtn.addEventListener("click", async ()=>{
+    try{
+      const row = {
+        name:  (document.getElementById("gName").value||"").trim(),
+        email: (document.getElementById("gEmail").value||"").trim(),
+        phone: (document.getElementById("gPhone").value||"").trim(),
+        rsvp_status: (document.getElementById("gRSVP").value||"maybe").trim()
+      };
+      await sbInsert("guests", row);
+      document.getElementById("gName").value=document.getElementById("gEmail").value=document.getElementById("gPhone").value=document.getElementById("gRSVP").value="";
+      load();
+    }catch(e){ alert("Could not save guest. Check RLS policies."); }
+  });
+  load();
+})();
+
+// Playlist
+(function playlistInit(){
+  const listEl = document.getElementById("playlistList");
+  const addBtn = document.getElementById("addSong");
+  if(!listEl || !addBtn) return;
+
+  function embed(url){
+    try{
+      if(url.includes("youtube.com")||url.includes("youtu.be")){
+        const id=(url.split("v=")[1]||"").split("&")[0]||url.split("/").pop();
+        return `<iframe width="320" height="180" src="https://www.youtube.com/embed/${id}" frameborder="0" allowfullscreen></iframe>`;
+      }
+      if(url.includes("soundcloud.com")){
+        return `<iframe width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay"
+          src="https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}"></iframe>`;
+      }
+      if(url.includes("music.apple.com")){
+        return `<a class="btn" href="${url}" target="_blank" rel="noopener">Play on Apple Music</a>`;
+      }
+    }catch(_){}
+    return `<a href="${url}" target="_blank" rel="noopener">${url}</a>`;
+  }
+
+  async function load(){
+    try{
+      const rows = await sbSelect("playlist");
+      listEl.innerHTML = rows.map(r=>`
+        <div class="card" style="margin:8px 0">
+          <strong>${r.title||"Untitled"}</strong> — ${r.artist||""}<br>${embed(r.url||"")}
+        </div>
+      `).join("");
+    }catch(e){ console.warn("playlist select:", e); }
+  }
+
+  addBtn.addEventListener("click", async ()=>{
+    try{
+      const row = {
+        title:(document.getElementById("songTitle").value||"").trim(),
+        artist:(document.getElementById("songArtist").value||"").trim(),
+        url:(document.getElementById("songUrl").value||"").trim()
+      };
+      await sbInsert("playlist", row);
+      document.getElementById("songTitle").value=document.getElementById("songArtist").value=document.getElementById("songUrl").value="";
+      load();
+    }catch(e){ alert("Could not save. Check RLS policies."); }
+  });
+
+  load();
+})();
+
+// AI: Vows / Speech / Shot list buttons
+(function aiWiring(){
+  const vowsBtn=document.getElementById("vowsBtn");
+  const vowsIn =document.getElementById("vowsIn");
+  const vowsOut=document.getElementById("vowsOut");
+  if(vowsBtn) vowsBtn.addEventListener("click", async ()=>{
+    vowsOut.textContent="Working...";
+    const j=await aiCall(window.APP_CONFIG.aiVowsUrl, (vowsIn.value||"Write short vows"));
+    vowsOut.textContent=j?.data||"No response.";
+  });
+
+  const speechBtn=document.getElementById("speechBtn");
+  const speechIn =document.getElementById("speechIn");
+  const speechOut=document.getElementById("speechOut");
+  if(speechBtn) speechBtn.addEventListener("click", async ()=>{
+    speechOut.textContent="Working...";
+    const j=await aiCall(window.APP_CONFIG.aiSpeechUrl, (speechIn.value||"Warm, 120-word toast intro"));
+    speechOut.textContent=j?.data||"No response.";
+  });
+
+  const shotBtn=document.getElementById("shotBtn");
+  const shotIn =document.getElementById("shotIn");
+  const shotOut=document.getElementById("shotOut");
+  if(shotBtn) shotBtn.addEventListener("click", async ()=>{
+    shotOut.textContent="Working...";
+    const j=await aiCall(window.APP_CONFIG.aiShotUrl, (shotIn.value||"List 10–15 essential wedding shots"));
+    shotOut.textContent=j?.data||"No response.";
+  });
+})();
+
+// Notes ×15
+(function notesInit(){
+  const wrap=document.getElementById("notesGrid"); if(!wrap) return;
+  const pages=15;
+  let html="";
+  for(let i=1;i<=pages;i++){
+    html+=`<div class="card"><h3>Notes ${String(i).padStart(2,'0')}</h3><textarea rows="16" placeholder="Start typing..."></textarea></div>`;
+  }
+  wrap.innerHTML=html;
+})();
+</script>
+</body>
+</html>
